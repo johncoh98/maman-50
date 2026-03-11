@@ -354,7 +354,7 @@ function MamieCherie() {
       </motion.h2>
 
       <p className="text-center text-amber-800 text-lg mb-12 font-light">
-        Les moments magiques avec ta petite princesse
+        Les moments magiques avec ta petite fille
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -412,29 +412,29 @@ const messages: Message[] = [
     author: 'Papa',
     relation: 'Ton Amour',
     content:
-      '50 ans de bonheur à tes côtés. Tu es ma plus belle aventure. Joyeux anniversaire, ma chérie.',
+      'Ma chérie Voilà 28 ans que nous marchons main dans la main.Nous avons connu des sommets et traversé des tempêtes, mais nous n\'avons jamais lâché prise et c\'est grâce à toi que nous sommes toujours là, plus unis que jamais. Merci pour ces deux enfants magnifiques qui sont le plus beau fruit de notre persévérance et de notre amour. Ils sont le reflet de tout ce que nous avons réussi ensemble. Aujourd\'hui, je ne fête pas seulement tes 50 ans, je fête la femme incroyable que tu es et la vie magnifique que nous continuons d\'écrire à deux.',
     emoji: '💕',
   },
   {
     id: 2,
-    author: 'Ma Femme',
-    relation: 'Ton Amie',
+    author: 'Clo',
+    relation: 'Ta Complice',
     content:
-      'Maman, tu es l\'exemple parfait de force et de tendresse. Merci pour tout ce que tu nous donnes chaque jour.',
+      'Joyeux anniversaire maman sa fais quoi de ce rapproche de la mort ?',
     emoji: '🌸',
   },
   {
     id: 3,
-    author: 'Ma Sœur',
-    relation: 'Ta Complice',
+    author: 'Prissou',
+    relation: 'Ton amie',
     content:
-      'Ma chère maman, tes 50 ans sont magnifiques, tout comme toi. Continuons à créer de beaux souvenirs ensemble.',
+      '',
     emoji: '🎉',
   },
   {
     id: 4,
-    author: 'Moi-même',
-    relation: 'Ton Enfant',
+    author: 'John',
+    relation: 'Le Meilleur',
     content:
       'Maman, tu es une femme extraordinaire. Merci de m\'avoir appris à aimer. Bon anniversaire, je t\'aime.',
     emoji: '🎂',
@@ -512,7 +512,6 @@ export default function Home() {
   return (
     <main className="bg-white overflow-hidden">
       <HeaderHero />
-      <QuizSection />
       <QualitiesGallery />
       <MamieCherie />
       <MessagesSection />
