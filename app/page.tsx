@@ -52,7 +52,7 @@ function HeaderHero() {
       <div className="absolute bottom-[-5%] left-[-5%] w-[400px] h-[400px] bg-amber-200/30 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-[35%] left-[5%] w-[300px] h-[300px] bg-pink-200/25 rounded-full blur-2xl pointer-events-none" />
 
-      <audio ref={audioRef} src="/petite-fille.mp3" />
+      <audio ref={audioRef} src="/neyney.mp3" />
 
       <div className="relative z-10 text-center max-w-3xl mx-auto">
         {/* Pill badge */}
