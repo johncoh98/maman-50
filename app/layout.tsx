@@ -1,12 +1,13 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, Playfair_Display } from 'next/font/google'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' })
 
 export const metadata: Metadata = {
   title: 'Joyeux 50ème Anniversaire Maman 💕',
-  description: 'Une page spéciale pour célébrer les 50 ans de maman - Quiz familial, galerie de qualités, messages d\'amour et souvenirs magiques',
+  description: "Une page spéciale pour célébrer les 50 ans de maman - Quiz familial, galerie de qualités, messages d'amour et souvenirs magiques",
 }
 
 export default function RootLayout({
@@ -15,8 +16,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="fr">
+      <body className={`${inter.variable} ${playfair.variable} font-sans`}>{children}</body>
     </html>
   )
 }

@@ -2,31 +2,27 @@
 
 import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Heart } from 'lucide-react'
+import { Heart, Sparkles, ChevronDown } from 'lucide-react'
 import confetti from 'canvas-confetti'
 
 // ============================================================================
-// COMPOSANTS INTERNES
+// HERO
 // ============================================================================
 
-// Header Hero avec FAB en forme de cœur
 function HeaderHero() {
   const audioRef = useRef<HTMLAudioElement>(null)
 
   const handleHeartClick = async () => {
-    // Jouer l'audio
     if (audioRef.current) {
       audioRef.current.currentTime = 0
-      audioRef.current.play().catch(() => console.log('Audio non disponible'))
+      audioRef.current.play().catch(() => {})
     }
 
-    // Trigger confetti/emojis
     const duration = 3000
     const end = Date.now() + duration
 
     const frame = () => {
       if (Date.now() > end) return
-
       confetti({
         particleCount: 3,
         angle: Math.random() * 360,
@@ -36,10 +32,9 @@ function HeaderHero() {
         ticks: 200,
         decay: 0.95,
         shapes: ['circle'],
-        colors: ['#ff69b4', '#ff1493', '#ff69b4'],
+        colors: ['#ff69b4', '#ff1493', '#ffd700', '#ffb6c1'],
         scalar: 0.8,
       })
-
       requestAnimationFrame(frame)
     }
 
@@ -47,50 +42,150 @@ function HeaderHero() {
   }
 
   return (
-    <section className="relative min-h-screen bg-gradient-to-b from-amber-50 via-rose-50 to-amber-50 flex flex-col items-center justify-center px-4 py-12">
+    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6">
+      {/* Layered gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50" />
+
+      {/* Decorative blobs */}
+      <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-rose-200/30 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-[-5%] left-[-5%] w-[400px] h-[400px] bg-amber-200/30 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-[35%] left-[5%] w-[300px] h-[300px] bg-pink-200/25 rounded-full blur-2xl pointer-events-none" />
+
       <audio ref={audioRef} src="/audio/petite-fille.mp3" />
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="text-center"
-      >
-        <h1 className="text-4xl md:text-6xl font-bold text-amber-900 mb-4">
-          Joyeux 50ème
-        </h1>
-        <h1 className="text-4xl md:text-6xl font-bold text-rose-600 mb-8">
-          Anniversaire Maman
-        </h1>
+      <div className="relative z-10 text-center max-w-3xl mx-auto">
+        {/* Pill badge */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-rose-200 rounded-full px-5 py-2.5 mb-10 shadow-sm"
+        >
+          <Sparkles className="w-4 h-4 text-amber-500" />
+          <span className="text-rose-600 font-semibold text-sm tracking-widest uppercase">
+            Un jour inoubliable
+          </span>
+          <Sparkles className="w-4 h-4 text-amber-500" />
+        </motion.div>
 
-        <p className="text-lg md:text-2xl text-amber-800 mb-12 font-light">
-          Une journée spéciale pour une femme extraordinaire
-        </p>
+        {/* Main heading */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="font-playfair text-6xl md:text-8xl font-bold leading-tight mb-3"
+        >
+          <span className="bg-gradient-to-r from-amber-500 via-rose-500 to-pink-600 bg-clip-text text-transparent">
+            Joyeux 50ème
+          </span>
+        </motion.h1>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.35 }}
+          className="font-playfair text-4xl md:text-5xl font-bold text-amber-800 mb-6"
+        >
+          Anniversaire, Maman
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="text-lg md:text-xl text-rose-700/70 font-light mb-12 max-w-xl mx-auto leading-relaxed"
+        >
+          Une journée spéciale pour une femme extraordinaire qui illumine chaque jour de sa présence
+        </motion.p>
+
+        {/* Stats row */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
+          className="flex flex-wrap justify-center gap-4 mb-14"
+        >
+          {[
+            { num: '50', label: 'Ans de beauté' },
+            { num: '∞', label: 'Amour infini' },
+            { num: '1', label: 'Maman unique' },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="bg-white/70 backdrop-blur-sm rounded-2xl px-8 py-5 shadow-sm border border-white/90"
+            >
+              <div className="font-playfair text-3xl font-bold bg-gradient-to-r from-rose-500 to-amber-500 bg-clip-text text-transparent">
+                {stat.num}
+              </div>
+              <div className="text-sm text-amber-700 font-medium mt-1">{stat.label}</div>
+            </div>
+          ))}
+        </motion.div>
+
+        {/* Floating emojis */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          className="flex justify-center gap-5 text-3xl"
+        >
+          {['🌸', '💐', '✨', '🎂', '👑'].map((emoji, i) => (
+            <motion.span
+              key={emoji}
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 2 + i * 0.4, repeat: Infinity, delay: i * 0.15 }}
+            >
+              {emoji}
+            </motion.span>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-rose-400"
+      >
+        <span className="text-xs font-semibold tracking-widest uppercase">Découvrir</span>
+        <motion.div animate={{ y: [0, 5, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>
+          <ChevronDown className="w-5 h-5" />
+        </motion.div>
       </motion.div>
 
-      {/* FAB Cœur flottant */}
+      {/* FAB Heart */}
       <motion.button
         onClick={handleHeartClick}
-        whileHover={{ scale: 1.15 }}
-        whileTap={{ scale: 0.95 }}
-        className="fixed bottom-8 right-8 z-50 w-16 h-16 bg-gradient-to-br from-rose-500 to-red-600 rounded-full shadow-2xl flex items-center justify-center hover:shadow-3xl transition-shadow"
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+        className="fixed bottom-8 right-8 z-50 w-16 h-16 bg-gradient-to-br from-rose-500 to-red-600 rounded-full flex items-center justify-center"
+        style={{ boxShadow: '0 8px 30px rgba(244, 63, 94, 0.5)' }}
       >
         <Heart className="w-8 h-8 text-white fill-white" />
       </motion.button>
-
-      {/* Éléments déco */}
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 3, repeat: Infinity }}
-        className="text-4xl mt-12"
-      >
-        ✨
-      </motion.div>
     </section>
   )
 }
 
-// Section Quiz Familial
+// ============================================================================
+// SECTION DIVIDER
+// ============================================================================
+
+function SectionDivider({ emoji }: { emoji: string }) {
+  return (
+    <div className="flex items-center justify-center py-6 gap-4 bg-white">
+      <div className="h-px w-24 bg-gradient-to-r from-transparent to-rose-300" />
+      <span className="text-2xl">{emoji}</span>
+      <div className="h-px w-24 bg-gradient-to-l from-transparent to-rose-300" />
+    </div>
+  )
+}
+
+// ============================================================================
+// QUIZ
+// ============================================================================
+
 interface QuizQuestion {
   id: number
   question: string
@@ -136,18 +231,20 @@ function QuizSection() {
   const [score, setScore] = useState(0)
   const [showResult, setShowResult] = useState(false)
   const [answered, setAnswered] = useState(false)
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
 
-  const handleAnswer = (selectedIndex: number) => {
+  const handleAnswer = (index: number) => {
+    if (answered) return
     setAnswered(true)
+    setSelectedIndex(index)
 
-    if (selectedIndex === quizQuestions[currentQuestion].correctAnswer) {
+    if (index === quizQuestions[currentQuestion].correctAnswer) {
       setScore(score + 1)
-
       confetti({
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#ffd700', '#ffed4e', '#ffe44d'],
+        colors: ['#ffd700', '#ffed4e', '#ff69b4'],
       })
     }
 
@@ -155,6 +252,7 @@ function QuizSection() {
       if (currentQuestion < quizQuestions.length - 1) {
         setCurrentQuestion(currentQuestion + 1)
         setAnswered(false)
+        setSelectedIndex(null)
       } else {
         setShowResult(true)
       }
@@ -162,31 +260,44 @@ function QuizSection() {
   }
 
   if (showResult) {
+    const percentage = Math.round((score / quizQuestions.length) * 100)
     return (
-      <section className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50 flex items-center justify-center px-4 py-12">
+      <section className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50 flex items-center justify-center px-4 py-16">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="text-center max-w-md"
+          transition={{ type: 'spring', duration: 0.6 }}
+          className="text-center max-w-md w-full"
         >
-          <div className="text-6xl mb-6">👑</div>
-          <h2 className="text-3xl md:text-4xl font-bold text-amber-900 mb-4">
-            Tu es officiellement la Meilleure Maman du Monde !
-          </h2>
-          <p className="text-lg text-rose-600 font-semibold mb-6">
-            Score: {score} / {quizQuestions.length}
-          </p>
-          <button
-            onClick={() => {
-              setCurrentQuestion(0)
-              setScore(0)
-              setShowResult(false)
-              setAnswered(false)
-            }}
-            className="bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 px-8 rounded-full transition-colors"
-          >
-            Relancer le Quiz
-          </button>
+          <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-10 shadow-xl border border-white">
+            <div className="text-7xl mb-6">👑</div>
+            <h2 className="font-playfair text-3xl font-bold text-amber-900 mb-2">Félicitations !</h2>
+            <p className="text-rose-600 mb-6 font-light text-lg">Tu connais bien maman !</p>
+            <div className="font-playfair text-6xl font-bold bg-gradient-to-r from-rose-500 to-amber-500 bg-clip-text text-transparent mb-2">
+              {score}/{quizQuestions.length}
+            </div>
+            <p className="text-amber-600 text-sm mb-6">{percentage}% de bonnes réponses</p>
+            <div className="w-full bg-rose-100 rounded-full h-3 mb-8 overflow-hidden">
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${percentage}%` }}
+                transition={{ duration: 1, delay: 0.3 }}
+                className="h-3 rounded-full bg-gradient-to-r from-rose-400 to-amber-400"
+              />
+            </div>
+            <button
+              onClick={() => {
+                setCurrentQuestion(0)
+                setScore(0)
+                setShowResult(false)
+                setAnswered(false)
+                setSelectedIndex(null)
+              }}
+              className="bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-bold py-3 px-8 rounded-full transition-all shadow-lg hover:shadow-xl"
+            >
+              Recommencer ✨
+            </button>
+          </div>
         </motion.div>
       </section>
     )
@@ -195,98 +306,135 @@ function QuizSection() {
   const question = quizQuestions[currentQuestion]
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50 flex items-center justify-center px-4 py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-2xl"
-      >
-        <div className="bg-white/70 backdrop-blur rounded-3xl p-6 md:p-10 shadow-lg">
-          <div className="mb-6">
-            <div className="text-sm font-semibold text-rose-600 mb-2">
-              Question {currentQuestion + 1} / {quizQuestions.length}
+    <section className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50 flex items-center justify-center px-4 py-16">
+      <div className="w-full max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="text-center mb-10"
+        >
+          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-amber-900 mb-2">
+            Quiz Familial
+          </h2>
+          <p className="text-rose-600/70 font-light">Combien tu connais bien maman ?</p>
+        </motion.div>
+
+        <motion.div
+          key={currentQuestion}
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.4 }}
+          className="bg-white/70 backdrop-blur-sm rounded-3xl p-8 md:p-10 shadow-xl border border-white/80"
+        >
+          {/* Progress */}
+          <div className="mb-8">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-sm font-semibold text-rose-500">
+                Question {currentQuestion + 1} sur {quizQuestions.length}
+              </span>
+              <span className="text-sm text-amber-600 font-medium">Score : {score}</span>
             </div>
-            <div className="w-full bg-amber-200 rounded-full h-2">
-              <div
-                className="bg-rose-500 h-2 rounded-full transition-all duration-300"
-                style={{
-                  width: `${((currentQuestion + 1) / quizQuestions.length) * 100}%`,
-                }}
+            <div className="w-full bg-rose-100 rounded-full h-2 overflow-hidden">
+              <motion.div
+                animate={{ width: `${((currentQuestion + 1) / quizQuestions.length) * 100}%` }}
+                transition={{ duration: 0.5 }}
+                className="h-2 rounded-full bg-gradient-to-r from-rose-400 to-amber-400"
               />
             </div>
           </div>
 
-          <h3 className="text-2xl md:text-3xl font-bold text-amber-900 mb-8">
+          <h3 className="font-playfair text-2xl md:text-3xl font-bold text-amber-900 mb-8 leading-snug">
             {question.question}
           </h3>
 
           <div className="space-y-3">
-            {question.options.map((option, index) => (
-              <motion.button
-                key={index}
-                onClick={() => !answered && handleAnswer(index)}
-                disabled={answered}
-                whileHover={!answered ? { scale: 1.02 } : {}}
-                whileTap={!answered ? { scale: 0.98 } : {}}
-                className={`w-full p-4 rounded-xl font-semibold text-lg transition-all ${
-                  answered
-                    ? index === question.correctAnswer
-                      ? 'bg-green-200 text-green-900 border-2 border-green-500'
-                      : 'bg-gray-100 text-gray-600'
-                    : 'bg-gradient-to-r from-amber-100 to-rose-100 text-amber-900 hover:from-amber-200 hover:to-rose-200'
-                }`}
-              >
-                {option}
-              </motion.button>
-            ))}
+            {question.options.map((option, index) => {
+              let btnClass =
+                'w-full p-4 rounded-2xl font-semibold text-left text-base transition-all border-2 '
+              if (!answered) {
+                btnClass +=
+                  'bg-white hover:bg-rose-50/80 border-rose-100 text-amber-900 hover:border-rose-300 hover:shadow-md cursor-pointer'
+              } else if (index === question.correctAnswer) {
+                btnClass += 'bg-green-50 border-green-400 text-green-800'
+              } else if (index === selectedIndex) {
+                btnClass += 'bg-red-50 border-red-300 text-red-700'
+              } else {
+                btnClass += 'bg-gray-50 border-gray-200 text-gray-400'
+              }
+
+              return (
+                <motion.button
+                  key={index}
+                  onClick={() => handleAnswer(index)}
+                  disabled={answered}
+                  whileHover={!answered ? { scale: 1.01 } : {}}
+                  whileTap={!answered ? { scale: 0.99 } : {}}
+                  className={btnClass}
+                >
+                  <span className="inline-flex items-center gap-3">
+                    <span className="w-7 h-7 rounded-full bg-rose-100 text-rose-600 text-sm font-bold flex items-center justify-center flex-shrink-0">
+                      {String.fromCharCode(65 + index)}
+                    </span>
+                    {option}
+                  </span>
+                </motion.button>
+              )
+            })}
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   )
 }
 
-// Section Galerie "Tes Qualités"
+// ============================================================================
+// QUALITIES GALLERY
+// ============================================================================
+
 interface Quality {
   id: number
   quality: string
   label: string
+  emoji: string
+  color: string
 }
 
 const qualities: Quality[] = [
-  { id: 1, quality: 'Rayonnante', label: 'Ta Beauté' },
-  { id: 2, quality: 'Courageuse', label: 'Ta Force' },
-  { id: 3, quality: 'Généreuse', label: 'Ta Bonté' },
-  { id: 4, quality: 'Aimante', label: 'Ton Cœur' },
-  { id: 5, quality: 'Sage', label: 'Ta Sagesse' },
+  { id: 1, quality: 'Rayonnante', label: 'Ta Beauté', emoji: '🌟', color: 'from-amber-400 to-yellow-500' },
+  { id: 2, quality: 'Courageuse', label: 'Ta Force', emoji: '💪', color: 'from-rose-400 to-pink-500' },
+  { id: 3, quality: 'Généreuse', label: 'Ta Bonté', emoji: '🌸', color: 'from-purple-400 to-pink-400' },
+  { id: 4, quality: 'Aimante', label: 'Ton Cœur', emoji: '❤️', color: 'from-red-400 to-rose-500' },
+  { id: 5, quality: 'Sage', label: 'Ta Sagesse', emoji: '🦋', color: 'from-indigo-400 to-purple-400' },
 ]
 
 function QualitiesGallery() {
   const [flipped, setFlipped] = useState<number | null>(null)
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-rose-50 to-amber-50 px-4 py-12">
-      <motion.h2
+    <section className="min-h-screen bg-gradient-to-b from-rose-50 to-amber-50 px-4 py-16">
+      <motion.div
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-4xl md:text-5xl font-bold text-center text-amber-900 mb-12"
+        className="text-center mb-12"
       >
-        Tes Qualités
-      </motion.h2>
+        <h2 className="font-playfair text-4xl md:text-5xl font-bold text-amber-900 mb-2">
+          Tes Qualités
+        </h2>
+        <p className="text-rose-600/70 font-light">Clique sur chaque carte pour la découvrir</p>
+      </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
         {qualities.map((item) => (
           <motion.div
             key={item.id}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: item.id * 0.1 }}
-            className="h-80 cursor-pointer perspective"
+            className="h-72 cursor-pointer perspective"
             onClick={() => setFlipped(flipped === item.id ? null : item.id)}
           >
             <motion.div
-              initial={false}
               animate={{ rotateY: flipped === item.id ? 180 : 0 }}
               transition={{ duration: 0.6 }}
               className="relative w-full h-full"
@@ -294,29 +442,27 @@ function QualitiesGallery() {
             >
               {/* Front */}
               <div
-                className="absolute w-full h-full bg-gradient-to-br from-amber-200 to-rose-200 rounded-2xl shadow-lg overflow-hidden flex items-center justify-center p-4"
+                className="absolute w-full h-full bg-white/70 backdrop-blur-sm rounded-3xl shadow-lg border border-white/80 flex flex-col items-center justify-center p-6 gap-4"
                 style={{ backfaceVisibility: 'hidden' }}
               >
-                <div className="text-center">
-                  <div className="w-40 h-40 mx-auto mb-4 bg-gray-300 rounded-xl flex items-center justify-center text-6xl">
-                    📷
-                  </div>
-                  <p className="text-amber-900 font-semibold text-sm">
-                    Clique pour découvrir
-                  </p>
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-rose-100 to-amber-100 flex items-center justify-center text-4xl shadow-inner">
+                  📷
                 </div>
+                <p className="text-amber-700 font-semibold text-sm tracking-wide">
+                  Clique pour découvrir ✨
+                </p>
               </div>
 
               {/* Back */}
               <div
-                className="absolute w-full h-full bg-gradient-to-br from-rose-300 to-amber-300 rounded-2xl shadow-lg flex flex-col items-center justify-center p-4"
+                className={`absolute w-full h-full bg-gradient-to-br ${item.color} rounded-3xl shadow-xl flex flex-col items-center justify-center p-6 gap-3`}
                 style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
               >
-                <div className="text-5xl mb-4">✨</div>
-                <h3 className="text-2xl font-bold text-white mb-2">
-                  {item.quality}
-                </h3>
-                <p className="text-white text-sm font-semibold">{item.label}</p>
+                <div className="text-6xl">{item.emoji}</div>
+                <h3 className="font-playfair text-3xl font-bold text-white">{item.quality}</h3>
+                <p className="text-white/80 font-semibold text-sm tracking-widest uppercase">
+                  {item.label}
+                </p>
               </div>
             </motion.div>
           </motion.div>
@@ -326,12 +472,15 @@ function QualitiesGallery() {
   )
 }
 
-// Section "Mamie Chérie"
+// ============================================================================
+// MAMIE CHERIE
+// ============================================================================
+
 const granddaughterPhotos = [
-  { id: 1, name: 'Ma Princesse', emoji: '👑' },
-  { id: 2, name: 'Sourires', emoji: '😊' },
-  { id: 3, name: 'Cuddles', emoji: '🤗' },
-  { id: 4, name: 'Jeux', emoji: '🎮' },
+  { id: 1, name: 'Ma Princesse', emoji: '👑', color: 'from-pink-100 to-rose-200' },
+  { id: 2, name: 'Sourires', emoji: '😊', color: 'from-amber-100 to-yellow-200' },
+  { id: 3, name: 'Câlins', emoji: '🤗', color: 'from-purple-100 to-pink-200' },
+  { id: 4, name: 'Moments Magiques', emoji: '✨', color: 'from-rose-100 to-orange-200' },
 ]
 
 function MamieCherie() {
@@ -339,57 +488,60 @@ function MamieCherie() {
 
   const handleKiss = (id: number) => {
     setKissAnimated(id)
-    setTimeout(() => setKissAnimated(null), 600)
+    setTimeout(() => setKissAnimated(null), 800)
   }
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50 px-4 py-12">
-      <motion.h2
+    <section className="min-h-screen bg-gradient-to-b from-amber-50 to-rose-50 px-4 py-16">
+      <motion.div
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-4xl md:text-5xl font-bold text-center text-rose-600 mb-4"
+        className="text-center mb-12"
       >
-        Mamie Chérie 👶💕
-      </motion.h2>
+        <h2 className="font-playfair text-4xl md:text-5xl font-bold text-rose-600 mb-2">
+          Mamie Chérie 👶
+        </h2>
+        <p className="text-amber-700/70 font-light text-lg">
+          Les moments magiques avec ta petite princesse
+        </p>
+      </motion.div>
 
-      <p className="text-center text-amber-800 text-lg mb-12 font-light">
-        Les moments magiques avec ta petite fille
-      </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
         {granddaughterPhotos.map((photo) => (
           <motion.div
             key={photo.id}
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: photo.id * 0.1 }}
-            className="text-center"
+            className="relative"
           >
-            <div className="bg-gradient-to-br from-pink-100 to-purple-100 rounded-3xl p-8 shadow-lg mb-4">
-              <div className="text-8xl mb-4">{photo.emoji}</div>
-              <p className="text-xl font-semibold text-rose-700">{photo.name}</p>
-            </div>
-
-            <motion.button
-              onClick={() => handleKiss(photo.id)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white font-bold py-2 px-6 rounded-full transition-all shadow-md"
+            <div
+              className={`bg-gradient-to-br ${photo.color} rounded-3xl p-10 shadow-lg border border-white/60 text-center`}
             >
-              Envoyer un bisou 💋
-            </motion.button>
-
-            {kissAnimated === photo.id && (
-              <motion.div
-                initial={{ y: 0, opacity: 1 }}
-                animate={{ y: -100, opacity: 0 }}
-                transition={{ duration: 0.6 }}
-                className="text-4xl mt-2 pointer-events-none"
+              <div className="text-7xl mb-4">{photo.emoji}</div>
+              <p className="font-playfair text-xl font-bold text-rose-700">{photo.name}</p>
+            </div>
+            <div className="flex justify-center mt-4 relative">
+              <motion.button
+                onClick={() => handleKiss(photo.id)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold py-2.5 px-7 rounded-full shadow-md transition-all hover:shadow-lg"
               >
-                💋
-              </motion.div>
-            )}
+                Envoyer un bisou 💋
+              </motion.button>
+              {kissAnimated === photo.id && (
+                <motion.div
+                  initial={{ y: 0, opacity: 1, scale: 1 }}
+                  animate={{ y: -80, opacity: 0, scale: 1.5 }}
+                  transition={{ duration: 0.8 }}
+                  className="absolute text-4xl pointer-events-none"
+                >
+                  💋
+                </motion.div>
+              )}
+            </div>
           </motion.div>
         ))}
       </div>
@@ -397,7 +549,10 @@ function MamieCherie() {
   )
 }
 
-// Section Messages
+// ============================================================================
+// MESSAGES
+// ============================================================================
+
 interface Message {
   id: number
   author: string
@@ -412,69 +567,68 @@ const messages: Message[] = [
     author: 'Papa',
     relation: 'Ton Amour',
     content:
-      'Ma chérie Voilà 28 ans que nous marchons main dans la main.Nous avons connu des sommets et traversé des tempêtes, mais nous n\'avons jamais lâché prise et c\'est grâce à toi que nous sommes toujours là, plus unis que jamais. Merci pour ces deux enfants magnifiques qui sont le plus beau fruit de notre persévérance et de notre amour. Ils sont le reflet de tout ce que nous avons réussi ensemble. Aujourd\'hui, je ne fête pas seulement tes 50 ans, je fête la femme incroyable que tu es et la vie magnifique que nous continuons d\'écrire à deux.',
+      '50 ans de bonheur à tes côtés. Tu es ma plus belle aventure. Joyeux anniversaire, ma chérie.',
     emoji: '💕',
   },
   {
     id: 2,
-    author: 'Clo',
-    relation: 'Ta Complice',
+    author: 'Ma Femme',
+    relation: 'Ton Amie',
     content:
-      'Joyeux anniversaire maman sa fais quoi de ce rapproche de la mort ?',
+      "Maman, tu es l'exemple parfait de force et de tendresse. Merci pour tout ce que tu nous donnes chaque jour.",
     emoji: '🌸',
   },
   {
     id: 3,
-    author: 'Prissou',
-    relation: 'Ton amie',
+    author: 'Ma Sœur',
+    relation: 'Ta Complice',
     content:
-      '',
+      'Ma chère maman, tes 50 ans sont magnifiques, tout comme toi. Continuons à créer de beaux souvenirs ensemble.',
     emoji: '🎉',
   },
   {
     id: 4,
-    author: 'John',
-    relation: 'Le Meilleur',
+    author: 'Moi-même',
+    relation: 'Ton Enfant',
     content:
-      'Maman, tu es une femme extraordinaire. Merci de m\'avoir appris à aimer. Bon anniversaire, je t\'aime.',
+      "Maman, tu es une femme extraordinaire. Merci de m'avoir appris à aimer. Bon anniversaire, je t'aime.",
     emoji: '🎂',
   },
 ]
 
 function MessagesSection() {
   return (
-    <section className="min-h-screen bg-gradient-to-b from-rose-50 to-amber-50 px-4 py-12">
-      <motion.h2
+    <section className="min-h-screen bg-gradient-to-b from-rose-50 to-amber-50 px-4 py-16">
+      <motion.div
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-4xl md:text-5xl font-bold text-center text-amber-900 mb-12"
+        className="text-center mb-12"
       >
-        Messages d'Amour
-      </motion.h2>
+        <h2 className="font-playfair text-4xl md:text-5xl font-bold text-amber-900 mb-2">
+          Messages d&apos;Amour
+        </h2>
+        <p className="text-rose-600/70 font-light">Des mots venus du cœur</p>
+      </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
         {messages.map((msg) => (
           <motion.div
             key={msg.id}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: msg.id * 0.1 }}
-            className="bg-gradient-to-br from-yellow-50 to-amber-50 rounded-2xl p-6 shadow-lg border-2 border-amber-100 hover:shadow-xl transition-shadow"
+            className="bg-white/70 backdrop-blur-sm rounded-3xl p-8 shadow-lg border border-white/80 hover:shadow-xl transition-shadow flex flex-col gap-4"
           >
-            <div className="flex items-start justify-between mb-4">
+            <div className="text-6xl text-rose-200 leading-none font-serif select-none">&ldquo;</div>
+            <p className="text-amber-800 leading-relaxed italic text-lg flex-1">{msg.content}</p>
+            <div className="flex items-center justify-between pt-4 border-t border-rose-100">
               <div>
-                <h3 className="text-xl font-bold text-amber-900">{msg.author}</h3>
-                <p className="text-sm text-rose-600 font-semibold">
-                  {msg.relation}
-                </p>
+                <p className="font-playfair font-bold text-amber-900">{msg.author}</p>
+                <p className="text-sm text-rose-500 font-medium">{msg.relation}</p>
               </div>
               <span className="text-3xl">{msg.emoji}</span>
             </div>
-
-            <p className="text-amber-800 leading-relaxed italic">
-              &quot;{msg.content}&quot;
-            </p>
           </motion.div>
         ))}
       </div>
@@ -482,25 +636,44 @@ function MessagesSection() {
   )
 }
 
-// Footer
+// ============================================================================
+// FOOTER
+// ============================================================================
+
 function Footer() {
   return (
-    <section className="bg-gradient-to-r from-amber-900 to-rose-900 text-white px-4 py-12 text-center">
+    <footer className="relative bg-gradient-to-br from-rose-900 via-pink-900 to-amber-900 text-white px-4 py-20 text-center overflow-hidden">
+      {/* Background emojis */}
+      <div className="absolute inset-0 opacity-10 pointer-events-none select-none">
+        <span className="absolute top-8 left-16 text-8xl">🌸</span>
+        <span className="absolute bottom-8 right-16 text-8xl">✨</span>
+        <span className="absolute top-16 right-32 text-6xl">💐</span>
+      </div>
+
       <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="relative z-10"
       >
-        <h2 className="text-3xl font-bold mb-4">Je t'aime, Maman ❤️</h2>
-        <p className="text-amber-100 mb-6">Ce jour est aussi spécial que toi</p>
-        <div className="text-4xl space-x-4">
-          <span>✨</span>
-          <span>💐</span>
-          <span>🎉</span>
-          <span>👑</span>
+        <div className="text-5xl mb-6">❤️</div>
+        <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-4">Je t&apos;aime, Maman</h2>
+        <p className="text-rose-200 mb-10 text-lg font-light max-w-md mx-auto leading-relaxed">
+          Ce jour est aussi spécial que toi — merci d&apos;être la femme extraordinaire que tu es.
+        </p>
+        <div className="flex justify-center gap-5 text-3xl">
+          {['✨', '💐', '🎉', '👑', '🌸'].map((emoji, i) => (
+            <motion.span
+              key={emoji}
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 2 + i * 0.3, repeat: Infinity, delay: i * 0.2 }}
+            >
+              {emoji}
+            </motion.span>
+          ))}
         </div>
       </motion.div>
-    </section>
+    </footer>
   )
 }
 
@@ -512,8 +685,13 @@ export default function Home() {
   return (
     <main className="bg-white overflow-hidden">
       <HeaderHero />
+      <SectionDivider emoji="🎂" />
+      <QuizSection />
+      <SectionDivider emoji="🌸" />
       <QualitiesGallery />
+      <SectionDivider emoji="💕" />
       <MamieCherie />
+      <SectionDivider emoji="💌" />
       <MessagesSection />
       <Footer />
     </main>
