@@ -4,6 +4,7 @@ import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Heart, Sparkles, ChevronDown } from 'lucide-react'
 import confetti from 'canvas-confetti'
+import Image from 'next/image'
 
 // ============================================================================
 // HERO
@@ -51,7 +52,7 @@ function HeaderHero() {
       <div className="absolute bottom-[-5%] left-[-5%] w-[400px] h-[400px] bg-amber-200/30 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-[35%] left-[5%] w-[300px] h-[300px] bg-pink-200/25 rounded-full blur-2xl pointer-events-none" />
 
-      <audio ref={audioRef} src="/audio/petite-fille.mp3" />
+      <audio ref={audioRef} src="/petite-fille.mp3" />
 
       <div className="relative z-10 text-center max-w-3xl mx-auto">
         {/* Pill badge */}
@@ -397,14 +398,53 @@ interface Quality {
   label: string
   emoji: string
   color: string
+  src?: string
+  width?: number
+  height?: number
 }
 
 const qualities: Quality[] = [
-  { id: 1, quality: 'Rayonnante', label: 'Ta Beauté', emoji: '🌟', color: 'from-amber-400 to-yellow-500' },
-  { id: 2, quality: 'Courageuse', label: 'Ta Force', emoji: '💪', color: 'from-rose-400 to-pink-500' },
-  { id: 3, quality: 'Généreuse', label: 'Ta Bonté', emoji: '🌸', color: 'from-purple-400 to-pink-400' },
-  { id: 4, quality: 'Aimante', label: 'Ton Cœur', emoji: '❤️', color: 'from-red-400 to-rose-500' },
-  { id: 5, quality: 'Sage', label: 'Ta Sagesse', emoji: '🦋', color: 'from-indigo-400 to-purple-400' },
+  {
+    id: 1,
+    quality: 'Rayonnante',
+    label: 'Ta Beauté',
+    emoji: '🌟',
+    color: 'from-amber-400 to-yellow-500',
+    src: '/img2.jpeg',
+    width: 300,
+    height: 200,
+  },
+  {
+    id: 2,
+    quality: 'Courageuse',
+    label: 'Ta Force',
+    emoji: '💪',
+    color: 'from-rose-400 to-pink-500',
+    src: '/img2.jpeg',
+    width: 300,
+    height: 200,
+  },
+
+  {
+    id: 3,
+    quality: 'Aimante',
+    label: 'Ton Cœur',
+    emoji: '❤️',
+    color: 'from-red-400 to-rose-500',
+    src: '/img2.jpeg',
+    width: 300,
+    height: 200,
+  },
+  {
+    id: 4,
+    quality: 'Sage',
+    label: 'Ta Sagesse',
+    emoji: '🦋',
+    color: 'from-indigo-400 to-purple-400',
+    src: '/img2.jpeg',
+    width: 300,
+    height: 200,
+  },
 ]
 
 function QualitiesGallery() {
@@ -445,8 +485,18 @@ function QualitiesGallery() {
                 className="absolute w-full h-full bg-white/70 backdrop-blur-sm rounded-3xl shadow-lg border border-white/80 flex flex-col items-center justify-center p-6 gap-4"
                 style={{ backfaceVisibility: 'hidden' }}
               >
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-rose-100 to-amber-100 flex items-center justify-center text-4xl shadow-inner">
-                  📷
+                <div className="w-80 h-60 rounded-2xl bg-gradient-to-br from-rose-100 to-amber-100 flex items-center justify-center shadow-inner">
+                  {item.src ? (
+                    <Image
+                      src={item.src}
+                      alt={item.label}
+                      width={item.width!}
+                      height={item.height!}
+                      className="object-cover rounded-2xl"
+                    />
+                  ) : (
+                    <span className="text-4xl">📷</span>
+                  )}
                 </div>
                 <p className="text-amber-700 font-semibold text-sm tracking-wide">
                   Clique pour découvrir ✨
@@ -475,12 +525,43 @@ function QualitiesGallery() {
 // ============================================================================
 // MAMIE CHERIE
 // ============================================================================
-
 const granddaughterPhotos = [
-  { id: 1, name: 'Ma Princesse', emoji: '👑', color: 'from-pink-100 to-rose-200' },
-  { id: 2, name: 'Sourires', emoji: '😊', color: 'from-amber-100 to-yellow-200' },
-  { id: 3, name: 'Câlins', emoji: '🤗', color: 'from-purple-100 to-pink-200' },
-  { id: 4, name: 'Moments Magiques', emoji: '✨', color: 'from-rose-100 to-orange-200' },
+  {
+    id: 1,
+    name: 'Ma Princesse',
+    emoji: '👑',
+    color: 'from-pink-100 to-rose-200',
+    src: '/img3.jpeg',
+    width: 400,
+    height: 300,
+  },
+  {
+    id: 2,
+    name: 'Sourires',
+    emoji: '😊',
+    color: 'from-amber-100 to-yellow-200',
+    src: '/img4.jpeg',
+    width: 400,
+    height: 300,
+  },
+  {
+    id: 3,
+    name: 'Câlins',
+    emoji: '🤗',
+    color: 'from-purple-100 to-pink-200',
+    src: '/img5.jpeg',
+    width: 400,
+    height: 300,
+  },
+  {
+    id: 4,
+    name: 'Moments Magiques',
+    emoji: '✨',
+    color: 'from-rose-100 to-orange-200',
+    src: '/img6.jpeg',
+    width: 400,
+    height: 300,
+  },
 ]
 
 function MamieCherie() {
@@ -503,7 +584,7 @@ function MamieCherie() {
           Mamie Chérie 👶
         </h2>
         <p className="text-amber-700/70 font-light text-lg">
-          Les moments magiques avec ta petite princesse
+          Les moments magiques avec ta petite fille
         </p>
       </motion.div>
 
@@ -519,8 +600,17 @@ function MamieCherie() {
             <div
               className={`bg-gradient-to-br ${photo.color} rounded-3xl p-10 shadow-lg border border-white/60 text-center`}
             >
-              <div className="text-7xl mb-4">{photo.emoji}</div>
-              <p className="font-playfair text-xl font-bold text-rose-700">{photo.name}</p>
+              {photo.src ? (
+                <Image
+                  src={photo.src}
+                  alt={photo.name}
+                  width={photo.width}
+                  height={photo.height}
+                  className="rounded-xl mb-4"
+                />
+              ) : (
+                <div className="text-7xl mb-4">{photo.emoji}</div>
+              )}
             </div>
             <div className="flex justify-center mt-4 relative">
               <motion.button
@@ -567,31 +657,31 @@ const messages: Message[] = [
     author: 'Papa',
     relation: 'Ton Amour',
     content:
-      '50 ans de bonheur à tes côtés. Tu es ma plus belle aventure. Joyeux anniversaire, ma chérie.',
+      'Ma chérie\,Voilà 28 ans que nous marchons main dans la main. Nous avons connu des sommets et traversé des tempêtes, mais nous n\'avons jamais lâché prise et c\'est grâce à toi que nous sommes toujours là, plus unis que jamais. Merci pour ces deux enfants magnifiques qui sont le plus beau fruit de notre persévérance et de notre amour. Ils sont le reflet de tout ce que nous avons réussi ensemble. Aujourd\'hui, je ne fête pas seulement tes 50 ans, je fête la femme incroyable que tu es et la vie magnifique que nous continuons d\'écrire à deux. Je t\'aime, hier, aujourd\'hui et pour toutes les années à venir',
     emoji: '💕',
   },
   {
     id: 2,
-    author: 'Ma Femme',
+    author: 'Prissou',
     relation: 'Ton Amie',
     content:
-      "Maman, tu es l'exemple parfait de force et de tendresse. Merci pour tout ce que tu nous donnes chaque jour.",
+      "Mazal tov a la meilleur des belles mere et des mamies. Qu\'hachem te garde jusqu\'a 120 ans amen on t\'aime fort",
     emoji: '🌸',
   },
   {
     id: 3,
-    author: 'Ma Sœur',
+    author: 'Chloe',
     relation: 'Ta Complice',
     content:
-      'Ma chère maman, tes 50 ans sont magnifiques, tout comme toi. Continuons à créer de beaux souvenirs ensemble.',
+      'Joyeux anniversaire maman sa fais quoi de ce rapproche de la mort ?',
     emoji: '🎉',
   },
   {
     id: 4,
-    author: 'Moi-même',
-    relation: 'Ton Enfant',
+    author: 'John',
+    relation: 'Le GOAT',
     content:
-      "Maman, tu es une femme extraordinaire. Merci de m'avoir appris à aimer. Bon anniversaire, je t'aime.",
+      "Maman, tu es une femme extraordinaire. Merci de m'avoir inculquÉ toutes valeurs que je transmettrai. Tu es la meilleure maman du monde. Bon anniversaire, je t'aime.",
     emoji: '🎂',
   },
 ]
@@ -686,8 +776,6 @@ export default function Home() {
     <main className="bg-white overflow-hidden">
       <HeaderHero />
       <SectionDivider emoji="🎂" />
-      <QuizSection />
-      <SectionDivider emoji="🌸" />
       <QualitiesGallery />
       <SectionDivider emoji="💕" />
       <MamieCherie />
